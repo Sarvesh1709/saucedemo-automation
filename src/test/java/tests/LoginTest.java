@@ -4,6 +4,7 @@ import base.BaseTest;
 import base.DriverFactory;
 import org.openqa.selenium.By;
 import org.testng.Assert;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import pages.InventoryPage;
 import pages.LoginPage;
@@ -35,6 +36,23 @@ public class LoginTest extends BaseTest {
         login.loginAs("standard_user", "12345678");
 
         Assert.assertEquals(login.getErrorMessage(),"Epic sadface: Username and password do not match any user in this service");
+    }
+
+    @DataProvider(name= "invalidlogins")
+    public Object[][] invalidLogins(){
+        return new Object[][]{
+                {"locked_out_user", "secret_sauce", "Epic sadface: Sorry, this user has been locked out."},
+                {"standard_user", "wrong_password", "Epic sadface: Username and password do not match any user in this service"},
+                {"", "", "Epic sadface: Username is required"}
+        };
+    }
+
+    @Test(dataProvider = "invalidlogins")
+    public void invalidLoginShowsError(String user, String pass, String expectedError){
+        LoginPage login = new LoginPage(DriverFactory.get());
+        login.loginAs(user,pass);
+
+        Assert.assertEquals(login.getErrorMessage(),expectedError);
     }
 
 }
