@@ -55,4 +55,11 @@ public class LoginTest extends BaseTest {
         Assert.assertEquals(login.getErrorMessage(),expectedError);
     }
 
+    @Test
+    public void addToCart(){
+        LoginPage login = new LoginPage(DriverFactory.get());
+        login.loginAs("standard_user", "12345678");
+    }
+
+
 }

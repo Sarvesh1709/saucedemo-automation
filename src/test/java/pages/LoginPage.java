@@ -10,6 +10,7 @@ public class LoginPage {
     private final By password = By.id("password");
     private final By loginButton = By.id("login-button");
     private final By getErrorMessage = By.cssSelector("[data-test='error']");
+    private final By addBackpackToCart = By.cssSelector("#add-to-cart-sauce-labs-backpack");
 
     public LoginPage(WebDriver driver){
         this.driver = driver;
